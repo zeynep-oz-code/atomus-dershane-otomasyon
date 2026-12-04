@@ -1,0 +1,716 @@
+/* panelin ana renkleri */
+:root {
+    --koyu-arka-plan: #0f172a;
+    --sol-menu-arka-plan: #0b1120;
+    --kutu-arka-plan: rgba(30, 41, 59, 0.7);
+    --mavi: #38bdf8;
+    --kirmizi: #f43f5e;
+    --turkuaz: #22d3ee;
+    --beyaz-yazi: #f1f5f9;
+    --gri-yazi: #94a3b8;
+    --gecis-hizi: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--koyu-arka-plan);
+    color: var(--beyaz-yazi);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.tüm-sayfa {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sol Panel Kısmı */
+.sol-panel {
+    width: 280px;
+    background: var(--sol-menu-arka-plan);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    position: fixed;
+    height: 100vh;
+    transition: var(--gecis-hizi);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.sol-panel.collapsed { 
+    width: 90px; 
+}
+
+.ok-butonu {
+    position: absolute;
+    right: -12px;
+    top: 40px;
+    width: 26px;
+    height: 26px;
+    background: var(--mavi);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--koyu-arka-plan);
+    font-size: 0.8rem;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    z-index: 10;
+}
+
+.panel-logo-alan {
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.panel-logo-img {
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--mavi);
+}
+
+.panel-logo-yazi { 
+    white-space: nowrap; 
+    transition: opacity 0.3s; 
+}
+
+.panel-ana-baslik { 
+    display: block; 
+    font-weight: 700; 
+    letter-spacing: 1px; 
+    font-size: 1.1rem; 
+}
+
+.panel-slogan-yazi { 
+    font-size: 0.65rem; 
+    color: var(--mavi); 
+    text-transform: uppercase; 
+}
+
+.panel-linkler { 
+    padding: 20px 15px; 
+    flex: 1; 
+    overflow-y: auto; 
+}
+
+.panel-linkler ul { 
+    list-style: none; 
+}
+
+.panel-linkler a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--gri-yazi);
+    text-decoration: none;
+    border-radius: 14px;
+    margin-bottom: 5px;
+    transition: var(--gecis-hizi);
+}
+
+.ikon-kutusu {
+    min-width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.panel-linkler li.aktif-link a, .panel-linkler a:hover {
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--mavi);
+}
+
+.panel-linkler li.aktif-link .ikon-kutusu {
+    background: var(--mavi);
+    color: var(--koyu-arka-plan);
+    border-radius: 10px;
+}
+
+.cikis-alani { 
+    padding: 15px; 
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.guvenli-cikis-link { 
+    color: var(--kirmizi) !important; 
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 14px;
+    transition: var(--gecis-hizi);
+}
+
+.guvenli-cikis-link:hover { 
+    background: rgba(244, 63, 94, 0.1) !important; 
+}
+
+.sol-panel.collapsed .panel-logo-yazi, 
+.sol-panel.collapsed .link-metni { 
+    opacity: 0; 
+    pointer-events: none; 
+}
+
+/* Sağ Taraf İçerik Alanı */
+.icerik-alani {
+    flex: 1;
+    margin-left: 280px;
+    padding: 40px;
+    transition: var(--gecis-hizi);
+    min-width: 0;
+}
+
+.sol-panel.collapsed + .icerik-alani { 
+    margin-left: 90px; 
+}
+
+.ust-bilgi-cubugu { 
+    margin-bottom: 40px; 
+}
+
+.ust-bilgi-cubugu h1 { 
+    font-size: 2rem; 
+    font-weight: 700; 
+}
+
+.ust-bilgi-cubugu p { 
+    color: var(--gri-yazi); 
+}
+
+/* Veri Listeleme ve Form Kutuları */
+.veri-kutusu {
+    background: var(--kutu-arka-plan);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 30px;
+}
+
+/* Ana Panel Özet Kutucukları Grid Yerleşimi */
+.ozet-kartlari-satiri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.ozet-kart {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 0 !important;
+    padding: 25px 20px;
+}
+
+.kart-ikon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.kart-icerik h3 {
+    font-size: 0.9rem;
+    color: var(--gri-yazi);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.kart-icerik p {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+/* Tablo Duyarlılık Kapsayıcısı */
+.tablo-kapsayici {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.liste-tablosu { 
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 600px;
+}
+
+.liste-tablosu th {
+    text-align: left;
+    padding: 15px;
+    color: var(--mavi);
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+}
+
+.liste-tablosu td { 
+    padding: 15px; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+    white-space: nowrap;
+}
+
+/* Form Tasarımı */
+.form-satirlari {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.input-grup { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.input-grup label { 
+    color: var(--gri-yazi); 
+    font-size: 0.85rem; 
+    margin-bottom: 8px; 
+}
+
+.form-satirlari input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #fff;
+    height: 48px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-satirlari input:focus { 
+    border-color: var(--mavi); 
+    background: rgba(255, 255, 255, 0.08); 
+}
+
+.kaydet-butonu {
+    height: 48px;
+    width: 100%;
+    background: #164e63;
+    color: #22d3ee;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s all;
+}
+
+.kaydet-butonu:hover { 
+    background: #0891b2; 
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); 
+}
+
+/* Mobil Menü Kısmı */
+.mobil-menu-ac-btn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1100;
+    background: var(--mavi);
+    color: var(--koyu-arka-plan);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+    border: none;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVE KATMANI (MEDYA SORGULARI) --- */
+
+/* Tablet ve Küçük Ekranlar */
+@media (max-width: 992px) {
+    .sol-panel { 
+        transform: translateX(-100%); 
+        width: 280px !important; 
+    }
+    .sol-panel.active { 
+        transform: translateX(0); 
+        box-shadow: 20px 0 50px rgba(0,0,0,0.5); 
+    }
+    .icerik-alani { 
+        margin-left: 0 !important; 
+        padding: 30px 20px; 
+        padding-top: 80px; 
+    }
+    .mobil-menu-ac-btn { 
+        display: flex; 
+    }
+    .ok-butonu { 
+        display: none; 
+    }
+    .form-satirlari { 
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* Akıllı Telefonlar (Çok Küçük Ekranlar) */
+@media (max-width: 576px) {
+    .icerik-alani {
+        padding: 15px;
+        padding-top: 80px;
+    }
+    .ust-bilgi-cubugu h1 {
+        font-size: 1.6rem;
+    }
+    .veri-kutusu {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+    .ozet-kart {
+        padding: 20px 15px;
+    }
+    .kart-icerik p {
+        font-size: 1.5rem;
+    }
+}
+/* Açılır kutuların (Select) içindeki seçeneklerin arka planını koyulaştırır */
+.form-satirlari select option {
+    background-color: #0f172a;
+    color: #fff;
+}
+/* ==========================================================================
+   NOTLAR SAYFASI MODERN FORM TASARIMI
+   ========================================================================== */
+
+/* Notlar Form Satırı Düzenlemesi */
+#notForm .form-satiri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end; /* Başlıklar ve girdiler tabanda kusursuz hizalansın */
+    width: 100%;
+}
+
+/* Seçim kutuları ve girdi alanlarının her birinin kapsayıcısı */
+#notForm .form-grup {
+    flex: 1;
+    min-width: 220px; /* Ekran küçüldüğünde düzgün kırılma noktası */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#notForm .form-grup label {
+    color: var(--gri-yazi);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Formun içindeki input ve select elemanlarının ortak modern tasarımı */
+#notForm .form-grup select,
+#notForm .form-grup input {
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0 15px;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: 0.3s all;
+    appearance: none; /* Tarayıcıların varsayılan ok stillerini temizler */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Select kutuları için modern özel ok ikonu ekleme */
+#notForm .form-grup select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Odaklanma (Focus) Efektleri */
+#notForm .form-grup select:focus,
+#notForm .form-grup input:focus {
+    border-color: var(--mavi);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+/* Açılır kutuların (Select) içindeki seçeneklerin arka planını koyulaştırır */
+#notForm .form-grup select option {
+    background-color: #0f172a;
+    color: #fff;
+}
+
+/* Butonların yer aldığı sağ grup */
+#notForm .buton-grubu {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1.2;
+    min-width: 260px;
+}
+
+/* Kaydet ve İptal Butonlarının formla aynı boyda durması */
+#notForm .kaydet-butonu {
+    height: 48px;
+    background: #164e63;
+    color: #22d3ee;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s all;
+    white-space: nowrap;
+}
+
+#notForm .kaydet-butonu:hover {
+    background: #0891b2;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+/* İptal Butonu Düzenlemesi */
+#notForm #cancelBtn {
+    height: 48px;
+    border-radius: 12px !important;
+}
+
+/* Mobil Ekranlar İçin Esneklik */
+@media (max-width: 768px) {
+    #notForm .form-satiri {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    #notForm .form-grup, 
+    #notForm .buton-grubu {
+        flex: none !important;
+        width: 100% !important;
+    }
+}
+
+
+/* ==========================================================================
+   SINAVLAR SAYFASI ÖZEL TASARIM VE TAŞMA DÜZENLEMELERİ
+   ========================================================================== */
+
+/* Formun tam genişlikte kalması ve float sıçramalarını engellemek için */
+#sinavForm {
+    display: block;
+    width: 100%;
+    clear: both;
+}
+
+/* Sınavlar Form Satırı Esnek Yapısı */
+#sinavForm .form-satiri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end; /* Label ve girdilerin taban çizgisini eşitler */
+    width: 100%;
+}
+
+/* Girdi gruplarının dikey yapısı */
+#sinavForm .form-grup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Buton grubu satır içi yerleşimi */
+#sinavForm .buton-grubu {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+}
+
+/* Sınav butonunun form inputları ile kusursuz yükseklik uyumu */
+#sinavForm .kaydet-butonu {
+    height: 48px;
+    margin-top: 0;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* Temizleyici Blok Yapısı (Sıçramaları tamamen engeller) */
+.temizle {
+    clear: both;
+    display: block;
+    height: 0;
+    visibility: hidden;
+}
+
+/* Mobil ekranlar için form esnekliği */
+@media (max-width: 768px) {
+    #sinavForm .form-satiri {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    #sinavForm .form-grup, 
+    #sinavForm .buton-grubu {
+        flex: none !important;
+        width: 100% !important;
+    }
+}
+
+/* ==========================================================================
+   ÖDEMELER SAYFASI MODERN FORM TASARIMI
+   ========================================================================== */
+
+/* Ödeme Formu Satır Düzenlemesi */
+#odemeForm .form-satirlari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end; /* Tüm elemanları taban çizgisinde eşitler */
+    width: 100%;
+}
+
+/* Seçim kutuları ve girdi alanlarının her birinin kapsayıcısı */
+#odemeForm .input-grup {
+    flex: 1;
+    min-width: 220px; /* Ekran küçüldüğünde düzgün kırılma noktası */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#odemeForm .input-grup label {
+    color: var(--gri-yazi);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0; /* Boşluğu gap yönetiyor */
+}
+
+/* Girdi elemanlarının ortak modern tasarımı (input, select, date) */
+#odemeForm .ogrenci-input {
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 0 15px !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: 0.3s all;
+    appearance: none; /* Tarayıcı varsayılanlarını temizler */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Select (Açılır Kutu) için özel modern ok ikonu */
+#odemeForm select.ogrenci-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 15px center !important;
+    background-size: 20px !important;
+    padding-right: 40px !important;
+    cursor: pointer;
+}
+
+/* Date (Tarih) girdisi için takvim ikonunun rengini beyaz yapma */
+#odemeForm input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+#odemeForm input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Odaklanma (Focus) Efektleri */
+#odemeForm .ogrenci-input:focus {
+    border-color: var(--turkuaz) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.15) !important;
+}
+
+/* Açılır kutuların içindeki seçeneklerin arka planını koyulaştırır */
+#odemeForm .ogrenci-input option {
+    background-color: #0f172a;
+    color: #fff;
+}
+
+/* Ödemeyi Al Butonunun form elemanları ile kusursuz hizalanması */
+#odemeForm .kaydet-butonu {
+    height: 48px;
+    margin-top: 0 !important; /* CSS grid/flex hizalaması için sıfırlandı */
+    max-width: 220px !important;
+    width: 100%;
+    background: #164e63;
+    color: #22d3ee;
+    border: none;
+    border-radius: 12px !important;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s all;
+    white-space: nowrap;
+}
+
+#odemeForm .kaydet-butonu:hover {
+    background: #0891b2;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+/* Mobil Cihazlar İçin Tam Uyum */
+@media (max-width: 768px) {
+    #odemeForm .form-satirlari {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    #odemeForm .input-grup {
+        flex: none;
+        width: 100%;
+    }
+    #odemeForm .kaydet-butonu {
+        max-width: 100% !important;
+        margin-top: 10px !important;
+    }
+}

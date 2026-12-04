@@ -1,0 +1,434 @@
+/* sitemizin ana renkleri ve ayarları */
+:root {
+    --koyu-arka-plan: #0f172a;
+    --kart-rengi: rgba(30, 41, 59, 0.7); 
+    --mavi: #38bdf8;
+    --kirmizi: #f43f5e;
+    --turkuaz: #22d3ee;
+    --beyaz-yazi: #f1f5f9;
+    --gri-yazi: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--koyu-arka-plan);
+    color: var(--beyaz-yazi);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.ana-kapsayici {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* üst menü (navbar) */
+.ust-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-kutu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--mavi);
+    object-fit: cover;
+}
+
+.logo-yazi {
+    display: flex;
+    flex-direction: column;
+}
+
+.ana-baslik {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.slogan-yazi {
+    font-size: 0.7rem;
+    color: var(--mavi);
+    text-transform: uppercase;
+}
+
+.menu-linkler {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu-linkler a {
+    text-decoration: none;
+    color: var(--gri-yazi);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.menu-linkler a:hover {
+    color: var(--mavi);
+}
+
+.personel-giris-btn {
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.personel-giris-btn:hover {
+    border-color: var(--mavi);
+    color: var(--mavi);
+}
+
+/* ilk giriş ekranı banner */
+.Giris-Ekrani {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    padding-top: 80px;
+}
+
+.giris-icerik {
+    max-width: 800px;
+    z-index: 2;
+}
+
+.ust-etiket {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--mavi);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.Giris-Ekrani h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.mavi-yazi {
+    color: var(--mavi);
+}
+
+.Giris-Ekrani p {
+    font-size: 1.1rem;
+    color: var(--gri-yazi);
+    margin-bottom: 40px;
+}
+
+.katil-btn {
+    text-decoration: none;
+    background: var(--mavi);
+    color: var(--koyu-arka-plan);
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-right: 15px;
+    display: inline-block;
+}
+
+.daha-fazla-link {
+    text-decoration: none;
+    color: white;
+    border-bottom: 2px solid var(--mavi);
+    padding-bottom: 5px;
+    font-weight: 600;
+}
+
+/* hakkımızda kısmı */
+.hakkimizda-detay {
+    padding: 120px 0;
+    background: linear-gradient(to bottom, #0f172a, #1e293b);
+}
+
+.iki-kolon-satir {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+.kucuk-ust-baslik {
+    color: var(--mavi);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.hakkimizda-yazilar h2 {
+    font-size: 2.8rem;
+    margin: 15px 0 25px;
+    line-height: 1.2;
+}
+
+.zaman-tüneli {
+    margin: 35px 0;
+    border-left: 2px solid rgba(56, 189, 248, 0.3);
+    padding-left: 25px;
+}
+
+.yil-kutusu {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.yil-kutusu::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: var(--mavi);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--mavi);
+}
+
+.tarih-yil {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.hakkimizda-resim-tarafi {
+    flex: 0.6;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hakkimizda-ana-resim {
+    width: 80%;
+    max-width: 350px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.tecrübe-balonu {
+    position: absolute;
+    background: var(--kart-rengi);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    bottom: -20px;
+    left: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.yil-sayisi {
+    font-size: 2.5rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+    color: var(--mavi);
+}
+
+.yil-metni {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* felsefe üçlü kartlar */
+.felsefe-alani {
+    padding: 100px 0;
+}
+
+.orta-baslik {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.orta-baslik h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.felsefe-kartlar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.felsefe-kutu {
+    background: var(--kart-rengi);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.felsefe-kutu:hover {
+    transform: translateY(-10px);
+    border-color: var(--mavi);
+}
+
+.yuvarlak-ikon {
+    width: 60px;
+    height: 60px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 1.5rem;
+    color: var(--mavi);
+}
+
+/* Sınıf renk atamaları */
+.proton-renk .yuvarlak-ikon { color: var(--kirmizi); background: rgba(244, 63, 94, 0.1); }
+.nötron-renk .yuvarlak-ikon { color: var(--beyaz-yazi); background: rgba(241, 245, 249, 0.1); }
+.electron-renk .yuvarlak-ikon { color: var(--turkuaz); background: rgba(34, 211, 238, 0.1); }
+
+.felsefe-kutu p {
+    color: var(--gri-yazi);
+    font-size: 0.95rem;
+}
+
+/* hizmet kutuları */
+.hizmetler-alani {
+    padding: 100px 0;
+}
+
+.hizmetler-listesi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.hizmet-kutu {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+    transition: all 0.3s ease;
+}
+
+.hizmet-kutu i {
+    font-size: 3rem;
+    color: var(--mavi);
+    margin-bottom: 20px;
+}
+
+.hizmet-kutu:hover {
+    background: rgba(56, 189, 248, 0.05);
+    border-color: var(--mavi);
+}
+
+/* iletisim */
+.iletisim-alani {
+    padding: 100px 0;
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.iletisim-satir {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.iletisim-satir i {
+    color: var(--mavi);
+    width: 20px;
+}
+
+.alt-footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: var(--gri-yazi);
+    font-size: 0.9rem;
+}
+
+/* mobil ayarlar responsive kısmı */
+@media (max-width: 992px) {
+    .iki-kolon-satir {
+        flex-direction: column;
+        text-align: center;
+    }
+    .zaman-tüneli {
+        border-left: none;
+        padding-left: 0;
+    }
+    .yil-kutusu::before {
+        display: none;
+    }
+    .tecrübe-balonu {
+        position: static;
+        margin-top: 30px;
+        display: inline-block;
+    }
+}
+
+@media (max-width: 768px) {
+    .ust-menu {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+
+    .menu-linkler {
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .menu-linkler a {
+        font-size: 0.85rem;
+    }
+
+    .Giris-Ekrani h1 {
+        font-size: 2.2rem;
+    }
+    
+    .Giris-Ekrani {
+        height: auto;
+        padding: 180px 0 80px; 
+    }
+}

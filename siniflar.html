@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomus | Sınıf Yönetim Paneli</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="tüm-sayfa">
+    <div class="mobil-menu-ac-btn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </div>
+    
+    <aside class="sol-panel" id="sidebar">
+        <div class="ok-butonu" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-left" id="toggle-icon"></i>
+        </div>
+
+        <div class="panel-logo-alan">
+            <img src="resim/sonLogo.jpeg" alt="Atomus Logo" class="panel-logo-img">
+            <div class="panel-logo-yazi">
+                <span class="panel-ana-baslik">ATOMUS</span>
+                <span class="panel-slogan-yazi">Eğitimin Yapı Taşı</span>
+            </div>
+        </div>
+        
+        <nav class="panel-linkler">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <div class="ikon-kutusu"><i class="fas fa-th-large"></i></div>
+                        <span class="link-metni">Panel Özeti</span>
+                    </a>
+                </li>
+                <li><a href="ogrenciler.html"><div class="ikon-kutusu"><i class="fas fa-user-graduate"></i></div><span class="link-metni">Öğrenciler</span></a></li>
+                <li><a href="ogretmenler.html"><div class="ikon-kutusu"><i class="fas fa-chalkboard-teacher"></i></div><span class="link-metni">Öğretmenler</span></a></li>
+                <li class="aktif-link"><a href="siniflar.html"><div class="ikon-kutusu"><i class="fas fa-layer-group"></i></div><span class="link-metni">Sınıflar</span></a></li>
+                <li><a href="dersler.html"><div class="ikon-kutusu"><i class="fas fa-book"></i></div><span class="link-metni">Dersler</span></a></li>
+                <li><a href="notlar.html"><div class="ikon-kutusu"><i class="fas fa-sticky-note"></i></div><span class="link-metni">Notlar</span></a></li>
+                <li><a href="odemeler.html"><div class="ikon-kutusu"><i class="fas fa-credit-card"></i></div><span class="link-metni">Ödemeler</span></a></li>
+                <li><a href="sinavlar.html"><div class="ikon-kutusu"><i class="fas fa-clipboard-check"></i></div><span class="link-metni">Sınavlar</span></a></li>
+            </ul>
+
+            <div class="cikis-alani">
+                <a href="api/logout.php" class="guvenli-cikis-link">
+                    <div class="ikon-kutusu"><i class="fas fa-power-off"></i></div>
+                    <span class="link-metni">Güvenli Çıkış</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="icerik-alani">
+        <header class="ust-bilgi-cubugu">
+            <div class="sayfa-baslik-detay">
+                <h1>Sınıf Yönetimi</h1>
+                <p>Eğitim alanlarını ve kontenjanları buradan organize edin.</p>
+            </div>
+        </header>
+
+        <section class="veri-kutusu" style="margin-bottom: 30px;">
+            <div class="veri-kutu-baslik">
+                <h2><i class="fas fa-plus-circle"></i> Yeni Sınıf Ekle / Düzenle</h2>
+            </div>
+            <form id="classForm" class="ogrenci-formu">
+                <div class="form-satirlari">
+                    <div class="input-grup">
+                        <label>Sınıf Adı</label>
+                        <input type="text" name="sinif_adi" placeholder="Örn: 12-A Sayısal" required>
+                    </div>
+                    <div class="input-grup">
+                        <label>Kapasite</label>
+                        <input type="number" name="kapasite" placeholder="Örn: 20" required>
+                    </div>
+                    <div class="input-grup">
+                        <button type="submit" id="submitBtn" class="kaydet-butonu">
+                            <i class="fas fa-save"></i> Kaydet
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="veri-kutusu">
+            <div class="veri-kutu-baslik">
+                <h2><i class="fas fa-table"></i> Mevcut Sınıflar</h2>
+            </div>
+            <div class="tablo-kapsayici">
+                <table class="liste-tablosu">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sınıf Adı</th>
+                            <th>Kapasite</th>
+                            <th style="text-align: right;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sinif-tablosu-body">
+                        <tr>
+                            <td colspan="4" class="yukleniyor-yazisi">
+                                <i class="fas fa-spinner fa-spin"></i> Veriler yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // sol menüyü açıp kapatan hocanın derste gösterdiği kod
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('toggle-icon');
+        sidebar.classList.toggle('collapsed');
+        sidebar.classList.toggle('active'); 
+        
+        if(sidebar.classList.contains('collapsed')) {
+            if(icon) icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+        } else {
+            if(icon) icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+        }
+    }
+</script>
+<script src="siniflar.js"></script>
+</body>
+</html>

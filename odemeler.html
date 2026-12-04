@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomus | Finans ve Ödeme Yönetimi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mobil-menu-ac-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</div>
+
+<div class="tüm-sayfa">
+    <aside class="sol-panel" id="sidebar">
+        <div class="ok-butonu" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-left" id="toggle-icon"></i>
+        </div>
+
+        <div class="panel-logo-alan">
+            <img src="resim/sonLogo.jpeg" alt="Atomus Logo" class="panel-logo-img">
+            <div class="panel-logo-yazi">
+                <span class="panel-ana-baslik">ATOMUS</span>
+                <span class="panel-slogan-yazi">Eğitimin Yapı Taşı</span>
+            </div>
+        </div>
+        
+        <nav class="panel-linkler">
+            <ul>
+                <li><a href="index.html"><div class="ikon-kutusu"><i class="fas fa-th-large"></i></div><span class="link-metni">Panel Özeti</span></a></li>
+                <li><a href="ogrenciler.html"><div class="ikon-kutusu"><i class="fas fa-user-graduate"></i></div><span class="link-metni">Öğrenciler</span></a></li>
+                <li><a href="ogretmenler.html"><div class="ikon-kutusu"><i class="fas fa-chalkboard-teacher"></i></div><span class="link-metni">Öğretmenler</span></a></li>
+                <li><a href="siniflar.html"><div class="ikon-kutusu"><i class="fas fa-layer-group"></i></div><span class="link-metni">Sınıflar</span></a></li>
+                <li><a href="dersler.html"><div class="ikon-kutusu"><i class="fas fa-book"></i></div><span class="link-metni">Dersler</span></a></li>
+                <li><a href="notlar.html"><div class="ikon-kutusu"><i class="fas fa-sticky-note"></i></div><span class="link-metni">Notlar</span></a></li>
+                <li class="aktif-link"><a href="odemeler.html"><div class="ikon-kutusu"><i class="fas fa-credit-card"></i></div><span class="link-metni">Ödemeler</span></a></li>
+                <li><a href="sinavlar.html"><div class="ikon-kutusu"><i class="fas fa-clipboard-check"></i></div><span class="link-metni">Sınavlar</span></a></li>
+            </ul>
+
+            <div class="cikis-alani">
+                <a href="api/logout.php" class="guvenli-cikis-link">
+                    <div class="ikon-kutusu"><i class="fas fa-power-off"></i></div>
+                    <span class="link-metni">Güvenli Çıkış</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="icerik-alani">
+        <header class="ust-bilgi-cubugu">
+            <div class="sayfa-baslik-detay">
+                <h1>Ödeme Yönetimi</h1>
+                <p>Kasa durumunu görebilir ve yeni öğrenci tahsilatları ekleyebilirsiniz.</p>
+            </div>
+            
+            <div style="background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.2); padding: 15px 25px; border-radius: 15px; display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-wallet" style="font-size: 1.5rem; color: #22d3ee;"></i>
+                <div>
+                    <span style="font-size: 0.8rem; color: var(--gri-yazi); display: block;">Toplam Kasa</span>
+                    <strong id="toplamKasa" style="font-size: 1.3rem; color: #fff;">0 ₺</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="veri-kutusu" style="margin-bottom: 30px;">
+            <div class="veri-kutu-baslik">
+                <h2><i class="fas fa-plus-circle"></i> Yeni Tahsilat Gir</h2>
+            </div>
+            <form id="odemeForm" class="ogrenci-formu">
+    <div class="form-satirlari">
+        <div class="input-grup">
+            <label for="ogrenci_select">Öğrenci</label>
+            <select id="ogrenci_select" class="ogrenci-input atomus-select" required>
+                <option value="">Öğrenci Seçiniz...</option>
+            </select>
+        </div>
+
+        <div class="input-grup">
+            <label for="miktar">Alınan Miktar (TL)</label>
+            <input type="number" id="miktar" class="ogrenci-input" placeholder="Örn: 5000" required>
+        </div>
+
+        <div class="input-grup">
+            <label for="odeme_turu">Ödeme Türü</label>
+            <select id="odeme_turu" class="ogrenci-input atomus-select" required>
+                <option value="Nakit">Nakit</option>
+                <option value="Kredi Kartı">Kredi Kartı</option>
+               
+            </select>
+        </div>
+
+        <div class="input-grup">
+            <label for="odeme_tarihi">Ödeme Tarihi</label>
+            <input type="date" id="odeme_tarihi" class="ogrenci-input" required>
+        </div>
+
+        <button type="submit" class="kaydet-butonu">
+            <i class="fas fa-check"></i> Ödemeyi Al
+        </button>
+    </div>
+</form>
+            
+            
+        </section>
+
+        <section class="veri-kutusu">
+            <div class="veri-kutu-baslik">
+                <h2><i class="fas fa-history"></i> İşlem Geçmişi</h2>
+            </div>
+            <div class="tablo-kapsayici">
+                <table class="liste-tablosu">
+                    <thead>
+                        <tr>
+                            <th>İşlem No</th>
+                            <th>Öğrenci</th>
+                            <th>Miktar</th>
+                            <th>Tür</th>
+                            <th>Tarih</th>
+                            <th style="text-align: center;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="odemeTabloBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // Sol menü aç kapa fonksiyonu
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('toggle-icon');
+        
+        if (window.innerWidth <= 992) {
+            sidebar.classList.toggle('active');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')) {
+                icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+            } else {
+                icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+            }
+        }
+    }
+</script>
+<script src="odemeler.js"></script>
+</body>
+</html>

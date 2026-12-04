@@ -1,0 +1,213 @@
+/* --- Değişkenler & Temel Ayarlar --- */
+:root {
+    --arka-plan: #0f172a;
+    --kutu-renk: rgba(30, 41, 59, 0.7); 
+    --ana-mavi: #38bdf8;
+    --hata-kirmizi: #f43f5e;
+    --yazi-beyaz: #f1f5f9;
+    --yazi-gri: #94a3b8;
+    --sinir-cizgisi: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--arka-plan);
+    color: var(--yazi-beyaz);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Arka Plandaki Atom/Yörünge Efektleri */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.05);
+    z-index: 1;
+    animation: rotate 20s linear infinite;
+}
+
+body::before {
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    right: -200px;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    bottom: -100px;
+    left: -100px;
+    animation-duration: 15s;
+    animation-direction: reverse;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Giriş Kartı --- */
+.login-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    background: var(--kutu-renk);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--sinir-cizgisi);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Logo ve Başlık --- */
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 2px solid var(--ana-mavi);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.login-header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.login-header p {
+    color: var(--yazi-gri);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* --- Form Alanları --- */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--yazi-gri);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    color: var(--yazi-gri);
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 48px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--sinir-cizgisi);
+    border-radius: 12px;
+    padding: 0 15px 0 45px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--ana-mavi);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+.input-wrapper input:focus + i {
+    color: var(--ana-mavi);
+}
+
+/* --- Hata Mesajı --- */
+.error-msg {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    color: var(--hata-kirmizi);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    display: none;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* --- Buton --- */
+.btn-login {
+    width: 100%;
+    height: 48px;
+    background: var(--ana-mavi);
+    color: var(--arka-plan);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.btn-login:hover {
+    background: #7dd3fc;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+}
+
+.btn-login:active {
+    transform: translateY(1px);
+}
+
+/* --- Geri Dön Linki --- */
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back-link {
+    color: var(--yazi-gri);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.back-link:hover {
+    color: var(--yazi-beyaz);
+}

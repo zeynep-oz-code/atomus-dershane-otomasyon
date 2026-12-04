@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomus Yönetim Sistemi - Personel Giriş</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="resim/sonLogo.jpeg" alt="Atomus Logo" class="login-logo">
+                <h1>ATOMUS</h1>
+                <p>Yönetim Sistemi Personel Girişi</p>
+            </div>
+
+            <div class="error-msg" id="errorMsg">
+                Hatalı kullanıcı adı veya şifre!
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="kullanici_adi">Kullanıcı Adı</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="kullanici_adi" autocomplete="off" placeholder="Kullanıcı adınızı girin" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sifre">Şifre</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="sifre" placeholder="••••••••" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">Giriş Yap</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="tanitim.html" class="back-link">
+                    <i class="fas fa-chevron-left"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      // form submit post işlemi (öğrenci işi fetch yapısı)
+      document.getElementById('loginForm').onsubmit = function(e) {
+        e.preventDefault();
+        
+        const kadi = document.getElementById('kullanici_adi').value;
+        const sifre = document.getElementById('sifre').value;
+        const errorMsg = document.getElementById('errorMsg');
+
+        fetch('api/login_control.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kullanici_adi: kadi, sifre: sifre })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Sunucu hatası");
+            return res.text();
+        })
+        .then(text => {
+            try {
+                const data = JSON.parse(text);
+                if (data.status === 200) {
+                    window.location.href = 'index.html'; // Giriş doğruysa panele at
+                } else {
+                    errorMsg.style.display = 'block';
+                    errorMsg.innerText = data.message;
+                }
+            } catch (e) {
+                console.error("Bozuk veri:", text);
+                alert("Sunucudan geçersiz yanıt geldi!");
+            }
+        })
+        .catch(err => {
+            errorMsg.style.display = 'block';
+            errorMsg.innerText = "Bağlantı hatası oluştu!";
+        });
+      };
+    </script>
+
+</body>
+</html>

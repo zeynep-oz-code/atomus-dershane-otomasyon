@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomus | Ders Yönetim Paneli</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mobil-menu-ac-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</div>
+
+<div class="tüm-sayfa">
+    <aside class="sol-panel" id="sidebar">
+        <div class="ok-butonu" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-left" id="toggle-icon"></i>
+        </div>
+        
+        <div class="panel-logo-alan">
+            <img src="resim/sonLogo.jpeg" alt="Atomus Logo" class="panel-logo-img">
+            <div class="panel-logo-yazi">
+                <span class="panel-ana-baslik">ATOMUS</span>
+                <span class="panel-slogan-yazi">Eğitimin Yapı Taşı</span>
+            </div>
+        </div>
+
+        <div class="panel-linkler">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <div class="ikon-kutusu"><i class="fas fa-th-large"></i></div>
+                        <span class="link-metni">Panel Özeti</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ogrenciler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-user-graduate"></i></div>
+                        <span class="link-metni">Öğrenciler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ogretmenler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span class="link-metni">Öğretmenler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="siniflar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-layer-group"></i></div>
+                        <span class="link-metni">Sınıflar</span>
+                    </a>
+                </li>
+                <li class="aktif-link">
+                    <a href="dersler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-book"></i></div>
+                        <span class="link-metni">Dersler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notlar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-sticky-note"></i></div>
+                        <span class="link-metni">Notlar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="odemeler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-credit-card"></i></div>
+                        <span class="link-metni">Ödemeler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="sinavlar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-clipboard-check"></i></div>
+                        <span class="link-metni">Sınavlar</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="cikis-alani">
+            <a href="api/logout.php" class="guvenli-cikis-link">
+                <div class="ikon-kutusu"><i class="fas fa-power-off"></i></div>
+                <span class="link-metni">Güvenli Çıkış</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="icerik-alani">
+        <header class="ust-bilgi-cubugu">
+            <h1>Ders Yönetimi</h1>
+            <p>Sisteme yeni ders tanımlayabilir, branşlara göre öğretmen atamalarını gerçekleştirebilirsiniz.</p>
+        </header>
+
+        <section class="veri-kutusu">
+            <h2 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--mavi); display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-plus-circle"></i> Yeni Ders Tanımlama
+            </h2>
+            
+            <form id="dersForm" class="form-satirlari">
+                <div class="input-grup">
+                    <label for="bransFiltre">Branşı</label>
+                    <select id="bransFiltre" required style="width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 15px; border-radius: 10px; color: #fff; height: 48px; outline: none; transition: 0.3s;">
+                        <option value="">Branş Seçiniz...</option>
+                        <option value="1">Matematik</option>
+                        <option value="2">Fizik</option>
+                        <option value="3">Türkçe</option>
+                        <option value="4">Kimya</option>
+                    </select>
+                </div>
+
+                <div class="input-grup">
+                    <label for="ogretmenSelect">Sorumlu Öğretmen</label>
+                    <select id="ogretmenSelect" required style="width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 15px; border-radius: 10px; color: #fff; height: 48px; outline: none; transition: 0.3s;">
+                        <option value="">Önce Branş Seçiniz</option>
+                    </select>
+                </div>
+
+                <div class="input-grup">
+                    <button type="submit" class="kaydet-butonu">
+                        <i class="fas fa-save"></i> Dersi Kaydet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="veri-kutusu">
+            <div style="margin-bottom: 20px;">
+                <h2 style="font-size: 1.2rem; color: var(--mavi); display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-list-ul"></i> Aktif Ders Listesi
+                    <span id="toplam_ders_badge" style="font-size: 14px; margin-left: 10px; color: var(--mavi);"></span>
+                </h2>
+            </div>
+            
+            <div class="tablo-kapsayici">
+                <table class="liste-tablosu">
+                    <thead>
+                        <tr>
+                            <th>Ders ID</th>
+                            <th>Ders Adı</th>
+                            <th>Öğretmen</th>
+                            <th style="text-align: center; width: 150px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ders-tablosu-body">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--gri-yazi); padding: 30px;">
+                                <i class="fas fa-spinner fa-spin"></i> Ders verileri yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('toggle-icon');
+        
+        if (window.innerWidth <= 992) {
+            sidebar.classList.toggle('active');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')) {
+                icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+            } else {
+                icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+            }
+        }
+    }
+</script>
+<script src="dersler.js"></script>
+</body>
+</html>

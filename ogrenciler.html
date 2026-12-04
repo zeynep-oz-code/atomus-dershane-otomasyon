@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomus | Öğrenci Kayıt ve Yönetim Paneli</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<!-- Mobilde Sol Menüyü Açan Buton -->
+<div class="mobil-menu-ac-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</div>
+
+<div class="tüm-sayfa">
+    
+    <!-- Sol Panel Menü Alanı (CSS Sınıfları Eşitlendi) -->
+    <aside class="sol-panel" id="sidebar">
+        <div class="ok-butonu" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-left" id="toggle-icon"></i>
+        </div>
+
+        <div class="panel-logo-alan">
+            <img src="resim/sonLogo.jpeg" alt="Atomus Logo" class="panel-logo-img">
+            <div class="panel-logo-yazi">
+                <span class="panel-ana-baslik">ATOMUS</span>
+                <span class="panel-slogan-yazi">Eğitimin Yapı Taşı</span>
+            </div>
+        </div>
+        
+        <nav class="panel-linkler">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <div class="ikon-kutusu"><i class="fas fa-th-large"></i></div>
+                        <span class="link-metni">Panel Özeti</span>
+                    </a>
+                </li>
+                <li class="aktif-link">
+                    <a href="ogrenciler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-user-graduate"></i></div>
+                        <span class="link-metni">Öğrenciler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ogretmenler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span class="link-metni">Öğretmenler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="siniflar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-layer-group"></i></div>
+                        <span class="link-metni">Sınıflar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="dersler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-book"></i></div>
+                        <span class="link-metni">Dersler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notlar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-sticky-note"></i></div>
+                        <span class="link-metni">Notlar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="odemeler.html">
+                        <div class="ikon-kutusu"><i class="fas fa-credit-card"></i></div>
+                        <span class="link-metni">Ödemeler</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="sinavlar.html">
+                        <div class="ikon-kutusu"><i class="fas fa-clipboard-check"></i></div>
+                        <span class="link-metni">Sınavlar</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="cikis-alani">
+                <a href="api/logout.php" class="guvenli-cikis-link">
+                    <div class="ikon-kutusu"><i class="fas fa-power-off"></i></div>
+                    <span class="link-metni">Güvenli Çıkış</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="icerik-alani">
+        <header class="ust-bilgi-cubugu">
+            <h1>Öğrenci Listesi ve Kayıt Modülü</h1>
+            <p>Sistemdeki tüm öğrenci kayıtlarını buradan yönetebilirsiniz.</p>
+        </header>
+
+        <!-- Üst İstatistik Sayacı -->
+        <section class="veri-kutusu" style="padding: 20px 30px;">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 0.9rem; color: var(--gri-yazi); font-weight: 400;">Toplam Kayıtlı Öğrenci</h3>
+                    <p style="font-size: 1.8rem; font-weight: 700; color: var(--mavi); line-height: 1.2;" id="toplam_ogrenci">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yeni Öğrenci Ekleme Formu (CSS yapısına uyarlandı) -->
+        <section class="veri-kutusu">
+            <div style="margin-bottom: 20px; color: var(--mavi); font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-user-plus"></i> Yeni Öğrenci Ekle
+            </div>
+            <form action="#" method="POST" class="ogrenci-formu">
+                <div class="form-satirlari">
+                    <div class="input-grup">
+                        <label>Öğrenci Adı</label>
+                        <input type="text" name="ad" placeholder="Örnek: Nisanur" required>
+                    </div>
+                    <div class="input-grup">
+                        <label>Öğrenci Soyadı</label>
+                        <input type="text" name="soyad" placeholder="Örnek: Ünaldı" required>
+                    </div>
+                    <div class="input-grup">
+                        <label>Telefon Numarası</label>
+                        <input type="tel" name="telefon" placeholder="05xxxxxxxxx" required>
+                    </div>
+                    <button type="submit" class="kaydet-butonu">
+                        <i class="fas fa-save"></i> Öğrenciyi Kaydet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Öğrencilerin Listelendiği Tablo -->
+        <section class="veri-kutusu">
+            <div style="margin-bottom: 20px; color: var(--mavi); font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-users"></i> Sistemdeki Tüm Öğrenciler
+            </div>
+            <div style="overflow-x: auto;">
+               <table class="liste-tablosu">
+                <thead>
+    <tr>
+        <th>Sıra No (ID)</th>
+        <th>Adı Soyadı</th>
+        <th>Telefon Numarası</th>
+         <th style="text-align: center;">İşlemler</th>
+    </tr>
+</thead>
+                   
+                   <tbody id="index_ogrenci_tablo">
+                       <tr>
+                           <td colspan="4" style="text-align: center; color: #94a3b8; padding: 20px;">
+                               <i class="fas fa-spinner fa-spin"></i> Öğrenci verileri sunucudan yükleniyor...
+                           </td>
+                       </tr>
+                   </tbody>
+               </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // Sol panel açma kapatma scripti (CSS sınıfları ile senkronize edildi)
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('toggle-icon');
+        
+        if (window.innerWidth <= 992) {
+            sidebar.classList.toggle('active');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            if(sidebar.classList.contains('collapsed')) {
+                icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+            } else {
+                icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+            }
+        }
+    }
+</script>
+<script src="ogrenciler.js"></script>
+</body>
+</html>
